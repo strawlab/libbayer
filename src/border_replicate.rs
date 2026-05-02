@@ -26,7 +26,7 @@ pub struct BorderReplicate16BE(usize, usize, usize);
 pub struct BorderReplicate16LE(usize, usize, usize);
 
 macro_rules! fill_row {
-    ($dst:ident, $x1:expr, $x2:expr, $x3:expr) => {{
+    ($dst:ident, $x1:expr_2021, $x2:expr_2021, $x3:expr_2021) => {{
         let mut i;
 
         // Left border.

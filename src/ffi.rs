@@ -20,19 +20,19 @@ pub struct CRasterMut;
 
 // Print with "file:line - " prefix, for more informative error messages.
 macro_rules! printerrorln {
-    ($e:expr) => {{
+    ($e:expr_2021) => {{
         println!("{}:{} - {}", file!(), line!(), $e);
     }};
-    ($fmt:expr, $arg:tt) => {{
+    ($fmt:expr_2021, $arg:tt) => {{
         print!("{}:{} - ", file!(), line!());
         println!($fmt, $arg);
     }};
 }
 
-unsafe fn transmute_raster_mut<'a>(dst: *mut CRasterMut) -> &'a mut RasterMut<'a> {
+unsafe fn transmute_raster_mut<'a>(dst: *mut CRasterMut) -> &'a mut RasterMut<'a> { unsafe {
     let ptr: *mut RasterMut = mem::transmute(dst);
     &mut *ptr
-}
+}}
 
 fn run_demosaic<F>(
     file: &'static str,
@@ -90,7 +90,7 @@ where
 /*--------------------------------------------------------------*/
 
 /// Demosaicing without any interpolation.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn bayerrs_demosaic_none(
     src: *const c_uchar,
     src_len: size_t,
@@ -113,7 +113,7 @@ pub extern "C" fn bayerrs_demosaic_none(
 }
 
 /// Demosaicing using nearest neighbour interpolation.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn bayerrs_demosaic_nearest_neighbour(
     src: *const c_uchar,
     src_len: size_t,
@@ -136,7 +136,7 @@ pub extern "C" fn bayerrs_demosaic_nearest_neighbour(
 }
 
 /// Demosaicing using linear interpolation.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn bayerrs_demosaic_linear(
     src: *const c_uchar,
     src_len: size_t,
@@ -159,7 +159,7 @@ pub extern "C" fn bayerrs_demosaic_linear(
 }
 
 /// Demosaicing using cubic interpolation.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn bayerrs_demosaic_cubic(
     src: *const c_uchar,
     src_len: size_t,
@@ -186,7 +186,7 @@ pub extern "C" fn bayerrs_demosaic_cubic(
 /*--------------------------------------------------------------*/
 
 /// Allocate a new raster.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn bayerrs_raster_mut_alloc(
     x: size_t,
     y: size_t,
@@ -219,7 +219,7 @@ pub extern "C" fn bayerrs_raster_mut_alloc(
 }
 
 /// Free a previously allocated raster.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn bayerrs_raster_mut_free(raster: *mut CRasterMut) {
     if raster.is_null() {
         return;

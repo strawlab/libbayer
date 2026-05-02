@@ -43,7 +43,7 @@ pub fn run(r: &mut dyn Read, depth: BayerDepth, cfa: CFA, dst: &mut RasterMut) -
 }
 
 macro_rules! apply_kernel_row {
-    ($T:ty; $row:ident, $prev:expr, $curr:expr, $next:expr, $cfa:expr, $w:expr) => {{
+    ($T:ty; $row:ident, $prev:expr_2021, $curr:expr_2021, $next:expr_2021, $cfa:expr_2021, $w:expr_2021) => {{
         let (mut i, cfa_c, cfa_g) =
             if $cfa == CFA::BGGR || $cfa == CFA::RGGB {
                 (0, $cfa, $cfa.next_x())
@@ -65,7 +65,7 @@ macro_rules! apply_kernel_row {
 }
 
 macro_rules! apply_kernel_c {
-    ($T:ty; $row:ident, $prev:expr, $curr:expr, $next:expr, $cfa:expr, $i:expr) => {{
+    ($T:ty; $row:ident, $prev:expr_2021, $curr:expr_2021, $next:expr_2021, $cfa:expr_2021, $i:expr_2021) => {{
         // current = B/R, diagonal = R/B.
         let (c, d) = if $cfa == CFA::BGGR { (2, 0) } else { (0, 2) };
         let j = $i + PADDING;
@@ -83,7 +83,7 @@ macro_rules! apply_kernel_c {
 }
 
 macro_rules! apply_kernel_g {
-    ($T:ty; $row:ident, $prev:expr, $curr:expr, $next:expr, $cfa:expr, $i:expr) => {{
+    ($T:ty; $row:ident, $prev:expr_2021, $curr:expr_2021, $next:expr_2021, $cfa:expr_2021, $i:expr_2021) => {{
         // horizontal = B/R, vertical = R/G.
         let (h, v) = if $cfa == CFA::GBRG { (2, 0) } else { (0, 2) };
         let j = $i + PADDING;

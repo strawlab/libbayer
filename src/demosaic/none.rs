@@ -23,7 +23,7 @@ pub fn run(r: &mut dyn Read, depth: BayerDepth, cfa: CFA, dst: &mut RasterMut) -
 }
 
 macro_rules! apply_kernel_row {
-    ($row:ident, $curr:expr, $cfa:expr, $w:expr) => {{
+    ($row:ident, $curr:expr_2021, $cfa:expr_2021, $w:expr_2021) => {{
         for e in $row.iter_mut() {
             *e = 0;
         }
@@ -48,7 +48,7 @@ macro_rules! apply_kernel_row {
 }
 
 macro_rules! apply_kernel_c {
-    ($row:ident, $curr:expr, $cfa:expr, $i:expr) => {{
+    ($row:ident, $curr:expr_2021, $cfa:expr_2021, $i:expr_2021) => {{
         if $cfa == CFA::BGGR {
             $row[3 * $i + 2] = $curr[$i];
         } else {
@@ -58,7 +58,7 @@ macro_rules! apply_kernel_c {
 }
 
 macro_rules! apply_kernel_g {
-    ($row:ident, $curr:expr, $i:expr) => {{
+    ($row:ident, $curr:expr_2021, $i:expr_2021) => {{
         $row[3 * $i + 1] = $curr[$i];
     }};
 }
