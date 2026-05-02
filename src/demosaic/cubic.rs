@@ -155,7 +155,7 @@ fn debayer_u8(r: &mut dyn Read, cfa: CFA, dst: &mut RasterMut) -> BayerResult<()
     {
         let stride = 2 * PADDING + w;
         let rdr = BorderMirror8::new(w, PADDING);
-        for mut row in data.chunks_mut(stride).skip(PADDING).take(h) {
+        for row in data.chunks_mut(stride).skip(PADDING).take(h) {
             rdr.read_line(r, row)?;
         }
 
@@ -213,7 +213,7 @@ fn debayer_u16(r: &mut dyn Read, be: bool, cfa: CFA, dst: &mut RasterMut) -> Bay
             Box::new(BorderMirror16LE::new(w, PADDING))
         };
 
-        for mut row in data.chunks_mut(stride).skip(PADDING).take(h) {
+        for row in data.chunks_mut(stride).skip(PADDING).take(h) {
             rdr.read_line(r, row)?;
         }
 
