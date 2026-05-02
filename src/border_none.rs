@@ -2,8 +2,8 @@
 
 use std::io::Read;
 
-use crate::bayer::*;
 use crate::BayerResult;
+use crate::bayer::*;
 
 pub struct BorderNone8;
 pub struct BorderNone16BE;

@@ -13,7 +13,7 @@ type c_uchar = u8;
 type size_t = usize;
 
 use crate::demosaic;
-use crate::{BayerDepth, BayerError, BayerResult, RasterDepth, RasterMut, CFA};
+use crate::{BayerDepth, BayerError, BayerResult, CFA, RasterDepth, RasterMut};
 
 /// Dummy opaque structure, equivalent to RasterMut<'a>.
 pub struct CRasterMut;
@@ -29,10 +29,12 @@ macro_rules! printerrorln {
     }};
 }
 
-unsafe fn transmute_raster_mut<'a>(dst: *mut CRasterMut) -> &'a mut RasterMut<'a> { unsafe {
-    let ptr: *mut RasterMut = mem::transmute(dst);
-    &mut *ptr
-}}
+unsafe fn transmute_raster_mut<'a>(dst: *mut CRasterMut) -> &'a mut RasterMut<'a> {
+    unsafe {
+        let ptr: *mut RasterMut = mem::transmute(dst);
+        &mut *ptr
+    }
+}
 
 fn run_demosaic<F>(
     file: &'static str,

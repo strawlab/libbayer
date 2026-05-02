@@ -10,8 +10,8 @@
 
 use std::io::Read;
 
-use crate::bayer::*;
 use crate::BayerResult;
+use crate::bayer::*;
 
 /// Tuple structs (x1, x2, x3) designating the different sub-regions
 /// of the output lines.
