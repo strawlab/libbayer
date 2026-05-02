@@ -10,7 +10,7 @@ license = "MIT"
 readme = "README.md"
 keywords = ["bayer", "cfa", "demosaic"]
 categories = ["multimedia::images"]
-edition = "2018"
+edition = "2021"
 
 [lib]
 name = "bayer"
