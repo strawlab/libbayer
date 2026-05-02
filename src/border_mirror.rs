@@ -10,8 +10,8 @@
 
 use std::io::Read;
 
-use bayer::*;
-use BayerResult;
+use crate::bayer::*;
+use crate::BayerResult;
 
 /// Tuple structs (x1, x2, x3) designating the different sub-regions
 /// of the output lines.
@@ -113,7 +113,7 @@ impl BayerRead16 for BorderMirror16LE {
 #[cfg(test)]
 mod tests {
     use super::BorderMirror8;
-    use bayer::BayerRead8;
+    use crate::bayer::BayerRead8;
     use std::io::Cursor;
 
     #[test]

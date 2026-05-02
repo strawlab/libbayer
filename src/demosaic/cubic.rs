@@ -29,10 +29,10 @@ use std::slice;
 #[cfg(feature = "rayon")]
 use rayon::prelude::*;
 
-use bayer::{BayerRead16, BayerRead8};
-use border_mirror::*;
-use demosaic::check_depth;
-use {BayerDepth, BayerError, BayerResult, RasterMut, CFA};
+use crate::bayer::{BayerRead16, BayerRead8};
+use crate::border_mirror::*;
+use crate::demosaic::check_depth;
+use crate::{BayerDepth, BayerError, BayerResult, RasterMut, CFA};
 
 const PADDING: usize = 3;
 
@@ -394,7 +394,7 @@ fn debayer_u16(r: &mut Read, be: bool, cfa: CFA, dst: &mut RasterMut) -> BayerRe
 mod tests {
     use super::debayer_u8;
     use std::io::Cursor;
-    use {RasterDepth, RasterMut, CFA};
+    use crate::{RasterDepth, RasterMut, CFA};
 
     #[test]
     fn test_even() {

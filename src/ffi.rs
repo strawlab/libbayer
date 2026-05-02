@@ -12,8 +12,8 @@ type c_uchar = u8;
 #[allow(non_camel_case_types)]
 type size_t = usize;
 
-use demosaic;
-use {BayerDepth, BayerError, BayerResult, RasterDepth, RasterMut, CFA};
+use crate::demosaic;
+use crate::{BayerDepth, BayerError, BayerResult, RasterDepth, RasterMut, CFA};
 
 /// Dummy opaque structure, equivalent to RasterMut<'a>.
 pub struct CRasterMut;

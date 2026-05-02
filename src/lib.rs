@@ -10,12 +10,12 @@ extern crate quick_error;
 
 use std::io::Read;
 
-pub use bayer::BayerDepth;
-pub use bayer::CFA;
-pub use demosaic::Demosaic;
-pub use errcode::BayerError;
-pub use errcode::BayerResult;
-pub use raster::RasterDepth;
+pub use crate::bayer::BayerDepth;
+pub use crate::bayer::CFA;
+pub use crate::demosaic::Demosaic;
+pub use crate::errcode::BayerError;
+pub use crate::errcode::BayerResult;
+pub use crate::raster::RasterDepth;
 
 /// Mutable raster structure.
 pub struct RasterMut<'a> {
